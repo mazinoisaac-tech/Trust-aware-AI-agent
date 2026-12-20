@@ -1,10 +1,10 @@
 # Trust-Aware AI Agent with Lightweight Self-Verification
 
-### An AI agent that reason about risk, verify decisions, and maintain human oversight.
+### An AI agent that considers risk, verify decisions, and maintain human oversight.
 
 ## Overview
 
-Trust-Aware AI Agent Builder is an AI-powered application designed to enable users to create and execute intelligent agents through natural-language instructions while incorporating lightweight self-verification, risk-aware decision-making, and human-in-the-loop oversight.
+Trust-Aware AI Agent  is an AI-powered application designed to enable users to create and execute intelligent agents through natural-language instructions while incorporating lightweight self-verification, risk-aware decision-making, and human-in-the-loop oversight.
 
 Unlike conventional automation systems that execute instructions without sufficient consideration of potential risks, this project introduces a trust-aware execution approach that evaluates decisions before actions are performed.
 
