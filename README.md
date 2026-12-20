@@ -1,6 +1,6 @@
-# Trust-Aware AI Agent Builder with Lightweight Self-Verification
+# Trust-Aware AI Agent with Lightweight Self-Verification
 
-### Building AI agents that reason about risk, verify decisions, and maintain human oversight.
+### An AI agent that reason about risk, verify decisions, and maintain human oversight.
 
 ## Overview
 
