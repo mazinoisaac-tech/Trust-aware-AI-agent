@@ -1,0 +1,16 @@
+{% extends 'base.html' %}{% block title %}TrustGuard AI{% endblock %}{% block page_title %}Command Center{% endblock %}
+{% block content %}
+<section class="hero"><div><span class="eyebrow">AUTONOMOUS DECISION CONTROL</span><h2>Execute with intelligence.<br><em>Govern with trust.</em></h2><p>Submit a natural-language task and let the system interpret, verify, score, assess risk, and determine the safest execution path.</p></div><div class="hero-orbit"><div class="orbit-core">AI</div><div class="orbit-label l1">VERIFY</div><div class="orbit-label l2">RISK</div><div class="orbit-label l3">HUMAN</div></div></section>
+<section class="stats-grid">
+<div class="stat-card"><span>Total decisions</span><strong>{{ stats.total }}</strong><small>Recorded in audit trail</small></div>
+<div class="stat-card"><span>Pending review</span><strong>{{ stats.pending }}</strong><small>Human oversight queue</small></div>
+<div class="stat-card"><span>Recent high risk</span><strong>{{ stats.high_risk }}</strong><small>Last 8 decisions</small></div>
+<div class="stat-card"><span>Avg confidence</span><strong>{{ '%.0f'|format(stats.avg_confidence * 100) }}%</strong><small>Recent decisions</small></div>
+</section>
+<section class="workspace-grid">
+<div class="panel request-panel"><div class="panel-head"><div><span class="eyebrow">NEW REQUEST</span><h3>What should the agent do?</h3></div><span class="secure-chip">Protected by Trust Engine</span></div>
+<form action="/submit" method="POST" id="request-form"><textarea name="request_text" id="request_text" placeholder="e.g. Send an email to John confirming tomorrow's meeting..." required></textarea><div class="form-row"><select name="task_type" required><option value="">Select task category</option><option value="payment">Payment</option><option value="refund">Refund</option><option value="record_update">Record Update</option><option value="notification">Notification</option><option value="document_action">Document Action</option><option value="email">Email</option></select><button class="primary-btn" type="submit">Analyze Request <span>→</span></button></div></form></div>
+<div class="panel principles"><span class="eyebrow">TRUST PIPELINE</span><h3>Every decision is evaluated</h3><div class="pipeline"><div><b>01</b><span>Interpret</span><small>LLM parser</small></div><div><b>02</b><span>Verify</span><small>Completeness</small></div><div><b>03</b><span>Assess</span><small>Risk + anomaly</small></div><div><b>04</b><span>Govern</span><small>AI or human</small></div></div></div>
+</section>
+<section class="panel"><div class="panel-head"><div><span class="eyebrow">RECENT ACTIVITY</span><h3>Decision stream</h3></div><a class="text-link" href="/logs">View all →</a></div><div class="activity-list">{% for row in decisions %}<div class="activity"><span class="activity-icon {{ row['risk_level']|lower }}"></span><div><strong>{{ row['risk_level'] }} · {{ row['chosen_handler'] }}</strong><p>{{ row['request_text'] }}</p></div><span class="muted">{{ row['final_status'] or 'Processing' }}</span></div>{% else %}<div class="empty">No decisions recorded yet.</div>{% endfor %}</div></section>
+{% endblock %}

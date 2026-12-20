@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}TrustGuard AI{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-mark">T</div><div><strong>TrustGuard</strong><span>AI Governance Console</span></div></div>
+    <nav>
+      <a href="/">Overview</a>
+      <a href="/logs">Decision Center</a>
+      <a href="/email-security">Email Security</a>
+      <a href="/email-security/logs">Security Events</a><a href="/admin/policies">Admin · Business Logic</a>
+    </nav>
+    <div class="sidebar-foot"><span class="live-dot"></span> System operational</div>
+  </aside>
+  <main class="main-content">
+    <header class="topbar"><div><span class="eyebrow">AI GOVERNANCE</span><h1>{% block page_title %}Trust-Aware AI Agent{% endblock %}</h1></div><div class="top-status"><span class="status-dot"></span> Qwen 2.5 · Ollama</div></header>
+    {% block content %}{% endblock %}
+  </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,6 @@
+credentials.json
+token.json
+database.db
+__pycache__/
+*.pyc
+venv/
